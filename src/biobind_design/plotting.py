@@ -215,10 +215,22 @@ def plot_pareto_design_landscape(
     pass_non_t1 = passed & ~tier1
     if pass_non_t1.any():
         ax.scatter(x[pass_non_t1], y[pass_non_t1], s=55, color="#3B82F6", edgecolor="#1E3A8A", lw=0.7, alpha=0.85, label="Passing Triage")
-    if tier1.any():
-        ax.scatter(x[tier1], y[tier1], s=85, color="#009E73", edgecolor="#064E3B", lw=0.9, alpha=0.95, label="Pareto Front (Tier 1)")
-        ord_t = np.argsort(x[tier1])
-        ax.plot(x[tier1][ord_t], y[tier1][ord_t], color="#009E73", lw=1.4, ls="--", alpha=0.7, zorder=1)
+    pass_t1 = passed & tier1
+    if pass_t1.any():
+        px, py = x[pass_t1], y[pass_t1]
+        ax.scatter(px, py, s=85, color="#009E73", edgecolor="#064E3B", lw=0.9, alpha=0.95, label="Pareto Front (Tier 1)")
+        # Draw the 2D upper-right non-dominated envelope so 3D Tier-1 fronts never zig-zag in 2D.
+        order_desc = np.lexsort((-py, -px))
+        env_x: list[float] = []
+        env_y: list[float] = []
+        best_y = -np.inf
+        for idx in order_desc:
+            if np.isfinite(px[idx]) and np.isfinite(py[idx]) and py[idx] > best_y:
+                env_x.append(float(px[idx]))
+                env_y.append(float(py[idx]))
+                best_y = float(py[idx])
+        if len(env_x) >= 2:
+            ax.plot(env_x[::-1], env_y[::-1], color="#009E73", lw=1.4, ls="--", alpha=0.7, zorder=1)
     if selected.any():
         ax.scatter(x[selected], y[selected], s=140, marker="*", color="#F59E0B", edgecolor="#78350F", lw=0.9, zorder=5, label="Exported → biobind-dock")
 
