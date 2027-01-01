@@ -52,8 +52,8 @@ Every metric below is taken directly from each live Google Colab GPU run's expor
 
 ### `PDB 1YCR` — MDM2–p53 Helical Peptide Redesign (`ProteinMPNN` + `ESM-2` PLL)
 
-- **Resolved binder:** `ETFSDLWKLLPEN` (13 aa, author `17–29`); buried triad `Phe19 (3)`, `Trp23 (7)`, `Leu26 (10)` preserved in **`27 / 27` (100%)** unique designs.
-- **Triage & handoff:** **`27 / 27`** pass triage; `6` on Pareto Tier 1; **`5`** diverse Tier-1 binders exported (`≥15%` pairwise divergence) with schema-valid `biobind-dock` + standalone `Boltz-2` `version: 1` YAMLs.
+- **Resolved binder:** `ETFSDLWKLLPEN` (13 aa, author `17–29`). The buried triad `Phe19 (3)`, `Trp23 (7)`, `Leu26 (10)` was **held fixed** by `fixed_positions_1based: [3, 7, 10]`, so its conservation across all `27` designs is a constraint, not a result; the remaining `10` positions were free.
+- **Triage & handoff:** **`27 / 27`** pass triage; `6` on Pareto Tier 1; **`5`** diverse Tier-1 binders exported (achieved minimum pairwise divergence `0.154`; gate `≥15%`) with schema-valid `biobind-dock` + standalone `Boltz-2` `version: 1` YAMLs.
 
 | Rank | Candidate | Sequence | `MPNN` ↓ | `ESM-2 PLL` ↑ | `⟨μH⟩ (100°)` | Salt Bridges | Liabilities | Mut. vs WT |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -65,9 +65,9 @@ Every metric below is taken directly from each live Google Colab GPU run's expor
 
 ### `PDB 9F6S` — PDLIM5 PDZ–AAK1 Post-Cutoff Peptide Design (`ProteinMPNN` + `ESM-2` PLL)
 
-- **Resolved binder:** `DQLIDL` (6 aa, author `956–961`); C-terminal `P0` anchor `Leu961 (6)` preserved in **`28 / 28` (100%)** unique designs.
-- **Structural convergence:** Independently recovered canonical PDZ recognition motifs — **`28 / 28`** `W` at `P-1` and **`26 / 28`** hydrophobic `V`/`I` at `P-2`.
-- **Triage & handoff:** **`18 / 28`** pass triage (`10` filtered for `gravy_out_of_range`, `hydrophobic_patch_4`, or low `⟨μH⟩`); **`5`** diverse Tier-1 binders exported (`≥25%` pairwise divergence).
+- **Resolved binder:** `DQLIDL` (6 aa, author `956–961`). The C-terminal `P0` anchor `Leu961 (6)` was **held fixed** by `fixed_positions_1based: [6]`, so its conservation is a constraint, not a result; the other `5` positions were free.
+- **Convergence at the free positions:** **`26 / 28`** designs retain a hydrophobic `V`/`I` at `P-2`, recovering wild-type `Ile959` — a genuine recovery at a pocket anchor the model was free to change. Separately, **`28 / 28`** place `W` at `P-1`, **replacing** wild-type `Asp960`, whose `OD2` sits `2.93 Å` from `Arg17 NH1` in the deposited structure. That substitution abolishes a specific polar contact and is **untested** — no co-folding or MD has been run on these designs. Note also that PDLIM5 is reported to bind with only the `P0` residue in the groove ([Elkins *et al.* 2010](https://doi.org/10.1002/pro.349)), so the canonical class I / class II framing does not straightforwardly apply here.
+- **Triage & handoff:** **`18 / 28`** pass triage (`10` filtered for `gravy_out_of_range`, `hydrophobic_patch_4`, or low `⟨μH⟩`); **`5`** diverse Tier-1 binders exported (achieved minimum pairwise divergence `0.333`; gate `≥25%`).
 
 | Rank | Candidate | Sequence | `MPNN` ↓ | `ESM-2 PLL` ↑ | `⟨μH⟩ (160°)` | β-Propensity | Liabilities | Mut. vs WT |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -80,7 +80,7 @@ Every metric below is taken directly from each live Google Colab GPU run's expor
 ### De Novo Group-3 LEA 22-mer Amphipathic Helix (`Motif MCMC` + `ESM-2` PLL)
 
 - **Motif:** `TAQAAKEKAXETAQAAKEKAXE` (22 aa, positions `10` & `21` designed; `max_gravy: -0.2`, `max_liabilities: 0`).
-- **Triage & handoff:** **`28 / 28`** pass triage, **`28 / 28`** classified **IDP / LEA** (above Uversky boundary), **`0`** chemical/aggregation liabilities, and all `GRAVY ≤ -1.073`. Because the job is target-free, the handoff cleanly writes `designed_candidates.fasta` and sets `biobind_dock_yaml: null` in `handoff_manifest.json`.
+- **Triage & handoff:** **`28 / 28`** pass triage, **`28 / 28`** classified **IDP / LEA** (above Uversky boundary), **`0`** chemical/aggregation liabilities, and all `GRAVY ≤ -1.07`. Because the job is target-free, the handoff cleanly writes `designed_candidates.fasta` and sets `biobind_dock_yaml: null` in `handoff_manifest.json`.
 
 | Rank | Candidate | Sequence | `ESM-2 PLL` ↑ | Perplexity ↓ | `⟨μH⟩₁₁` | Uversky Gap | `AEKQ` | Salt Bridges | Tier |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

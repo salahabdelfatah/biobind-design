@@ -179,7 +179,7 @@ def test_uversky_plot_shading_orientation_and_full_extent(
     df = pd.DataFrame(
         {
             "mean_norm_hydropathy": [0.05, 0.95],
-            "mean_abs_charge": [0.90, 0.05],
+            "mean_abs_charge": [0.90, 0.01],
             "mu_h": [0.2, 0.4],
         }
     )
@@ -187,7 +187,7 @@ def test_uversky_plot_shading_orientation_and_full_extent(
     ax = captured_axes[0]
     x_lo, x_hi = ax.get_xlim()
     y_lo, y_hi = ax.get_ylim()
-    assert x_lo < 0.05 and x_hi > 0.95 and y_hi > 0.90
+    assert x_lo < 0.05 and x_hi > 0.95 and y_hi > 0.90 and y_lo < 0.0
 
     polys = [c for c in ax.collections if isinstance(c, PolyCollection)]
     assert len(polys) == 2
