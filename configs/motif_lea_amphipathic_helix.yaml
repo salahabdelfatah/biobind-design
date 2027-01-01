@@ -1,0 +1,49 @@
+# De Novo 22-aa Group-3 LEA Amphipathic Protective Helix Designer
+# Optimizes dual 11-mer amphipathic moment, Uversky IDP solubility, AEKQ enrichment, and (i,i+3)/(i,i+4) salt bridges
+#
+# This job is target-free: pdb_id, uniprot_id and receptor_pdb are all null. The handoff therefore
+# writes designed_candidates.fasta and a manifest, but no biobind-dock YAML - there is no receptor
+# to dock into. Set pdb_id or receptor_pdb to turn it into a docking job.
+# The motif pins 20 of 22 positions; only the two X positions (10 and 21) are designed, so
+# num_candidates is an upper bound and fewer unique sequences may be returned.
+job_name: "LEA_Group3_Amphipathic_22mer"
+engine: "motif_mcmc"
+secondary_mode: "disordered_lea"
+pdb_id: null
+uniprot_id: null
+receptor_pdb: null
+
+receptor_chains: ["A"]
+binder_chain: "B"
+seed_sequence: null
+binder_length: 22
+fixed_positions_1based: []
+motif_pattern: "TAQAAKEKAXETAQAAKEKAXE"
+hotspot_residues: []
+
+num_candidates: 48
+sampling_temps: [0.1, 0.2]
+esm2_model_name: "facebook/esm2_t12_35M_UR50D"
+mcmc_steps: 300
+seed: 202703
+
+triage:
+  ph: 7.4
+  min_net_charge: -3.0
+  max_net_charge: 6.0
+  min_gravy: -2.5
+  max_gravy: -0.2
+  min_mu_h: 0.30
+  max_liabilities: 0
+  disallow_cysteine: true
+  min_mutations_vs_wt: 0
+  max_identity_vs_wt: 1.0
+  min_pairwise_divergence: 0.14
+  top_k_export: 5
+
+handoff:
+  dock_engine: "boltz2"
+  pocket_mode: "blind_cofold"
+  num_dock_poses: 5
+  validate_uniprot: false
+  md_production_ns: 20.0

@@ -1,0 +1,48 @@
+# Post-Cutoff PDLIM5 PDZ–AAK1 Linear Peptide Design Benchmark (PDB 9F6S)
+# Preserves the canonical C-terminal Class-I/II PDZ anchor (Leu at P0) while diversifying upstream positions
+#
+# Numbering, verified against the RCSB 9F6S.pdb coordinate records:
+#   chain B SEQRES declares 6 residues (DQLIDL) and all 6 are resolved, at author numbering
+#   956-961. fixed_positions_1based are indices into the parsed chain, not author numbers, so
+#   position 6 = Leu961 = the C-terminal P0 anchor.
+job_name: "9F6S_PDLIM5_PDZ_Design"
+engine: "proteinmpnn"
+secondary_mode: "beta_strand"
+pdb_id: "9F6S"
+uniprot_id: "Q96HC4"
+receptor_pdb: null
+
+receptor_chains: ["A"]
+binder_chain: "B"
+seed_sequence: "DQLIDL"
+binder_length: 6
+fixed_positions_1based: [6]
+motif_pattern: null
+hotspot_residues: []
+
+num_candidates: 48
+sampling_temps: [0.1, 0.2, 0.3]
+esm2_model_name: "facebook/esm2_t12_35M_UR50D"
+mcmc_steps: 200
+seed: 202702
+
+triage:
+  ph: 7.4
+  min_net_charge: -5.0
+  max_net_charge: 4.0
+  min_gravy: -2.2
+  max_gravy: 0.8
+  min_mu_h: 0.05
+  max_liabilities: 1
+  disallow_cysteine: true
+  min_mutations_vs_wt: 2
+  max_identity_vs_wt: 0.80
+  min_pairwise_divergence: 0.25
+  top_k_export: 5
+
+handoff:
+  dock_engine: "boltz2"
+  pocket_mode: "blind_cofold"
+  num_dock_poses: 5
+  validate_uniprot: true
+  md_production_ns: 20.0

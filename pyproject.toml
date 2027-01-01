@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biobind-design"
+version = "0.1.0"
+description = "Target-conditioned peptide & amphipathic helix design (ProteinMPNN, ESM-2, optional RFdiffusion) with biophysical/Uversky/developability triage, Pareto diversity selection, and 1-command handoff to biobind-dock."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Salah Abdelfatah Mostafa" },
+]
+keywords = [
+  "peptide-design",
+  "proteinmpnn",
+  "esm-2",
+  "rfdiffusion",
+  "amphipathic-helix",
+  "lea-peptides",
+  "developability",
+  "computational-biophysics",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+ai = [
+  "torch>=2.1",
+  "transformers>=4.38",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/salahabdelfatah/biobind-design"
+Repository = "https://github.com/salahabdelfatah/biobind-design"
+
+[project.scripts]
+biobind-design = "biobind_design.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

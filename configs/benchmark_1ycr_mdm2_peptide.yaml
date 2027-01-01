@@ -1,0 +1,51 @@
+# MDM2-p53 Helical Peptide Redesign Benchmark (PDB 1YCR)
+# Fixes the canonical buried hydrophobic anchor triad (Phe19, Trp23, Leu26) and redesigns flanking residues
+#
+# Numbering, verified against the RCSB 1YCR.pdb coordinate records:
+#   chain B SEQRES declares 15 residues (SQETFSDLWKLLPEN, author numbering 15-29), but Ser15 and
+#   Gln16 are NOT resolved. Only 17-29 = ETFSDLWKLLPEN has coordinates, so that is what
+#   ProteinMPNN is given and what the 1-based positions below index.
+#   Phe19 -> 3, Trp23 -> 7, Leu26 -> 10  (offset: 1-based index = author resnum - 16)
+# Using the 15-residue SEQRES sequence here would shift every fixed position by two and free the
+# anchor triad while freezing three unrelated residues.
+job_name: "1YCR_MDM2_Helix_Design"
+engine: "proteinmpnn"
+secondary_mode: "alpha_helix"
+pdb_id: "1YCR"
+uniprot_id: "Q00987"
+receptor_pdb: null
+
+receptor_chains: ["A"]
+binder_chain: "B"
+seed_sequence: "ETFSDLWKLLPEN"
+binder_length: 13
+fixed_positions_1based: [3, 7, 10]
+motif_pattern: null
+hotspot_residues: []
+
+num_candidates: 48
+sampling_temps: [0.1, 0.2, 0.3]
+esm2_model_name: "facebook/esm2_t12_35M_UR50D"
+mcmc_steps: 200
+seed: 202701
+
+triage:
+  ph: 7.4
+  min_net_charge: -5.0
+  max_net_charge: 5.0
+  min_gravy: -2.0
+  max_gravy: 0.6
+  min_mu_h: 0.20
+  max_liabilities: 1
+  disallow_cysteine: true
+  min_mutations_vs_wt: 2
+  max_identity_vs_wt: 0.85
+  min_pairwise_divergence: 0.15
+  top_k_export: 5
+
+handoff:
+  dock_engine: "boltz2"
+  pocket_mode: "blind_cofold"
+  num_dock_poses: 5
+  validate_uniprot: true
+  md_production_ns: 20.0
